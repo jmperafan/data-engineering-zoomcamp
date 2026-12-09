@@ -4,7 +4,7 @@ This guide walks you through setting up a local analytics engineering environmen
 
 <div align="center">
 
-[![dbt Core](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](https://www.getdbt.com/)
+[![dbt](https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white)](https://www.getdbt.com/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black)](https://duckdb.org/)
 
 </div>
@@ -19,25 +19,26 @@ This guide walks you through setting up a local analytics engineering environmen
 3. Loading the NYC taxi data
 4. Verifying everything works
 
-## Step 1: Install DuckDB
+## Step 1: Install dbt
 
-DuckDB is a fast, in-process SQL database that works great for local analytics workloads. To install DuckDB, follow the instruction on the [official site](https://duckdb.org/docs/installation) for your specific operating system.
-
-> [!TIP]
-> *You can install DuckDB in two ways. You can install the CLI or install the client API for your favorite programming language (in the case of Python, you can use `pip install duckdb`). I personally prefer installing the CLI, but either way is fine.*
-
-## Step 2: Install dbt
+This course runs on dbt v2 (the Fusion engine), dbt Labs' current generation: a single Rust binary with a built-in DuckDB adapter, no separate adapter package, and no warehouse account or credentials required for local work.
 
 ```bash
-pip install dbt-duckdb
+pip install dbt
 ```
 
-This installs:
+Verify the install:
 
-* `dbt-core`: The core dbt framework
-* `dbt-duckdb`: The DuckDB adapter for dbt
+```bash
+dbt --version
+```
 
-## Step 3: Configure dbt Profile
+You should see `dbt v2` in the output. If you ever see setup instructions elsewhere that say `pip install dbt-duckdb` or talk about "dbt Core", that's the older dbt v1 line — this course doesn't use it.
+
+> [!TIP]
+> *You don't need to install DuckDB separately — it's bundled into dbt. Installing the [DuckDB CLI](https://duckdb.org/docs/installation) is still handy if you want to poke at `taxi_rides_ny.duckdb` directly outside of dbt, but it's optional.*
+
+## Step 2: Configure dbt Profile
 
 Since this repository already contains a dbt project (`taxi_rides_ny/`), you don't need to run `dbt init`. Instead, you need to configure your dbt profile to connect to DuckDB.
 
@@ -55,8 +56,6 @@ taxi_rides_ny:
       path: taxi_rides_ny.duckdb
       schema: dev
       threads: 1
-      extensions:
-        - parquet
       settings:
         memory_limit: '2GB'
         preserve_insertion_order: false
@@ -67,8 +66,6 @@ taxi_rides_ny:
       path: taxi_rides_ny.duckdb
       schema: prod
       threads: 1
-      extensions:
-        - parquet
       settings:
         memory_limit: '2GB'
         preserve_insertion_order: false
@@ -79,7 +76,10 @@ taxi_rides_ny:
 # - Expected build time: 5-10 minutes on most systems
 ```
 
-## Step 4: Download and Ingest Data
+> [!NOTE]
+> *No `extensions:` setting here on purpose. Fusion's built-in DuckDB driver doesn't load extensions like `parquet` or `httpfs` — and this project never needs one, since the script below loads the raw data with the plain `duckdb` Python package before dbt ever runs. If a model needed to `read_parquet()` directly inside dbt, that would require installing a system DuckDB driver separately; see [DuckDB driver and extensions](https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup?version=2#driver-and-extensions).*
+
+## Step 3: Download and Ingest Data
 
 Now that your dbt profile is configured, let's load the taxi data into DuckDB. Navigate to the dbt project directory and run the ingestion script
 
@@ -158,7 +158,7 @@ if __name__ == "__main__":
 
 This script downloads yellow and green taxi data from 2019-2020, creates the `prod` schema, and loads the raw data into DuckDB. The download may take several minutes depending on your internet connection.
 
-## Step 5: Test the dbt Connection
+## Step 4: Test the dbt Connection
 
 Verify dbt can connect to your DuckDB database:
 
@@ -166,46 +166,32 @@ Verify dbt can connect to your DuckDB database:
 dbt debug
 ```
 
-## Step 6: Install dbt Power User Extension (VS Code Users)
+## Step 5: Install the dbt VS Code Extension (VS Code Users)
 
-If you're using Visual Studio Code, install the **dbt Power User** extension to enhance your dbt development experience.
+If you're using Visual Studio Code, install the official **dbt** extension from dbt Labs. It's powered by Fusion, so it's exactly the right fit for this course.
 
-### What is dbt Power User?
+### What it gives you
 
-dbt Power User is a VS Code extension that provides:
-
-* SQL syntax highlighting and formatting for dbt models
-* Inline column-level lineage visualization
-* Auto-completion for dbt models, sources, and macros
-* Interactive documentation preview
-* Model compilation and execution directly from the editor
-
-### Why Not Use the Official dbt Extension?
-
-dbt Labs released an official VS Code extension called [dbt Extension](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt) powered by the new dbt Fusion engine. However, this extension **requires dbt Fusion** and does not support dbt Core.
-
-Since we're using **dbt Core** with DuckDB for local development, we need the community-maintained **dbt Power User by AltimateAI** extension instead. This extension:
-
-* Works seamlessly with dbt Core (not just dbt Cloud)
-* Supports all dbt adapters, including DuckDB
-* Is actively maintained and open source
-* Provides a rich feature set for local development
+* Autocomplete, hover info, and inline errors as you write SQL, powered by Fusion's language server
+* Lineage visualization, including column-level lineage (in Editor mode)
+* Model compilation and preview directly from the editor
 
 ### Installation
 
 1. Open VS Code
 2. Go to Extensions (Ctrl+Shift+X / Cmd+Shift+X)
-3. Search for "dbt Power User"
-4. Install **dbt Power User by AltimateAI** (not the dbt Labs version)
+3. Search for "dbt" and install the extension published by **dbt Labs Inc.**
 
-Alternatively, install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=innoverio.vscode-dbt-power-user).
+Alternatively, install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt).
 
 > [!NOTE]
-> At this point, your local dbt environment is fully configured and ready to use. The next steps (running models, tests, and building documentation) will be covered in the tutorial videos.
+> *You'll see other, older extensions in the marketplace (like dbt Power User) built for the dbt v1 line. They aren't needed here — the official extension covers this course since it's built for Fusion.*
+>
+> *At this point, your local dbt environment is fully configured and ready to use. The next steps (running models, tests, and building documentation) will be covered in the tutorial videos.*
 
 ## Additional Resources
 
 * [DuckDB Documentation](https://duckdb.org/docs/)
 * [dbt Documentation](https://docs.getdbt.com/)
-* [dbt-duckdb Adapter](https://github.com/duckdb/dbt-duckdb)
+* [Connect DuckDB to dbt v2 (Fusion)](https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup?version=2)
 * [NYC Taxi Data Dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf)

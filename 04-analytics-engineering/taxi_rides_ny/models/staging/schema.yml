@@ -2,8 +2,9 @@ models:
   - name: stg_green_tripdata
     description: >
       Staging model for green taxi trip data. This model standardizes column names
-      and data types from the raw green_tripdata source, providing a clean foundation
-      for downstream transformations.
+      and data types from the raw green_tripdata source, and filters out rows with
+      a null vendor_id, a negative fare_amount, or a dropoff before the pickup
+      (see analyses/trips_data_quality.sql for how common each issue is).
     columns:
       - name: vendor_id
         description: Taxi technology provider (1 = Creative Mobile Technologies, 2 = VeriFone Inc.)
@@ -51,8 +52,9 @@ models:
   - name: stg_yellow_tripdata
     description: >
       Staging model for yellow taxi trip data. This model standardizes column names
-      and data types from the raw yellow_tripdata source, providing a clean foundation
-      for downstream transformations.
+      and data types from the raw yellow_tripdata source, and filters out rows with
+      a null vendor_id, a negative fare_amount, or a dropoff before the pickup
+      (see analyses/trips_data_quality.sql for how common each issue is).
     columns:
       - name: vendor_id
         description: Taxi technology provider (1 = Creative Mobile Technologies, 2 = VeriFone Inc.)
@@ -92,3 +94,21 @@ models:
         description: Total amount charged to passengers (does not include cash tips)
       - name: payment_type
         description: Payment method code (1=Credit card, 2=Cash, 3=No charge, 4=Dispute, 5=Unknown, 6=Voided)
+
+unit_tests:
+  - name: test_stg_green_tripdata_filters_bad_rows
+    model: stg_green_tripdata
+    given:
+      - input: source('raw', 'green_tripdata')
+        rows:
+          # kept: a clean trip
+          - {vendorid: 1, lpep_pickup_datetime: "2019-01-05 10:00:00", lpep_dropoff_datetime: "2019-01-05 10:20:00", fare_amount: 10.0}
+          # dropped: negative fare
+          - {vendorid: 2, lpep_pickup_datetime: "2019-01-05 11:00:00", lpep_dropoff_datetime: "2019-01-05 11:15:00", fare_amount: -5.0}
+          # dropped: dropoff before pickup
+          - {vendorid: 1, lpep_pickup_datetime: "2019-01-06 10:00:00", lpep_dropoff_datetime: "2019-01-06 09:00:00", fare_amount: 12.0}
+          # dropped: null vendor_id
+          - {vendorid: null, lpep_pickup_datetime: "2019-01-07 10:00:00", lpep_dropoff_datetime: "2019-01-07 10:10:00", fare_amount: 5.0}
+    expect:
+      rows:
+        - {vendor_id: 1, fare_amount: 10.0}

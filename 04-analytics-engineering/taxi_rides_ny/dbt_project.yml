@@ -1,8 +1,8 @@
 name: 'taxi_rides_ny'
 version: '1.0.0'
 
-# Require a specific dbt version for reproducibility
-require-dbt-version: [">=1.7.0", "<3.0.0"]
+# This course runs on dbt v2 (Fusion) only
+require-dbt-version: [">=2.0.0", "<3.0.0"]
 
 # This setting configures which "profile" dbt uses for this project.
 profile: 'taxi_rides_ny'

@@ -6,7 +6,7 @@ renamed as (
     select
         -- identifiers
         cast(vendorid as integer) as vendor_id,
-        {{ safe_cast('ratecodeid', 'integer') }} as rate_code_id,
+        cast(ratecodeid as integer) as rate_code_id,
         cast(pulocationid as integer) as pickup_location_id,
         cast(dolocationid as integer) as dropoff_location_id,
 
@@ -18,7 +18,7 @@ renamed as (
         cast(store_and_fwd_flag as string) as store_and_fwd_flag,
         cast(passenger_count as integer) as passenger_count,
         cast(trip_distance as numeric) as trip_distance,
-        {{ safe_cast('trip_type', 'integer') }} as trip_type,
+        cast(trip_type as integer) as trip_type,
 
         -- payment info
         cast(fare_amount as numeric) as fare_amount,
@@ -29,10 +29,15 @@ renamed as (
         cast(ehail_fee as numeric) as ehail_fee,
         cast(improvement_surcharge as numeric) as improvement_surcharge,
         cast(total_amount as numeric) as total_amount,
-        {{ safe_cast('payment_type', 'integer') }} as payment_type
+        cast(payment_type as integer) as payment_type
     from source
-    -- Filter out records with null vendor_id (data quality requirement)
-    where vendorid is not null
+    where
+        -- Filter out records with null vendor_id (data quality requirement)
+        vendorid is not null
+        -- Filter out negative fares: the meter can't charge less than $0 (see analyses/trips_data_quality.sql)
+        and fare_amount >= 0
+        -- Filter out trips where the meter reports dropoff before pickup (clock or meter malfunction)
+        and lpep_dropoff_datetime >= lpep_pickup_datetime
 )
 
 select * from renamed

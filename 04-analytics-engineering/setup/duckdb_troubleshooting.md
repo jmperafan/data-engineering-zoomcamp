@@ -21,15 +21,13 @@ Before troubleshooting, know what you're working with. You can generally find th
 
 As a rule of thumb:
 
-- **4 GB RAM**: You will very likely hit OOM. Consider using GitHub Codespaces or the Cloud Setup instead.
+- **4 GB RAM**: You will very likely hit OOM. Consider using GitHub Codespaces instead.
 - **8 GB RAM**: You might hit OOM on some models. Adjust memory settings or use GitHub Codespaces.
 - **16+ GB RAM**: You should be fine with default settings.
 
-## Option A: Use GitHub Codespaces or Cloud Setup
+## Option A: Use GitHub Codespaces
 
 If your local machine doesn't have enough RAM, the easiest solution is to avoid running DuckDB locally altogether.
-
-### GitHub Codespaces
 
 Run the project in a **GitHub Codespace**. The free tier includes machines with **4 cores / 8 GB RAM**, and **8 cores / 16 GB RAM** is available within the free monthly quota for personal accounts. A 16 GB machine can comfortably run this entire project without any of the workarounds below.
 
@@ -40,10 +38,6 @@ To get started:
 3. Select the **8-core** machine type for the best experience.
 
 Codespaces come with Python, pip, and git pre-installed, so setup is minimal.
-
-### Cloud Setup (BigQuery)
-
-Alternatively, use the **Cloud Setup (BigQuery)** path. BigQuery runs on Google's servers, so your local RAM doesn't matter. See the [Cloud Setup Guide](cloud_setup.md).
 
 ## Option B: Make it work on your local machine
 

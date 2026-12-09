@@ -1,23 +1,23 @@
 macros:
   - name: get_trip_duration_minutes
     description: >
-      Calculates trip duration in minutes from pickup and dropoff timestamps.
-      This macro is cross-database compatible, supporting both DuckDB and BigQuery.
+      Calculates trip duration in minutes from pickup and dropoff timestamps
+      using dbt's built-in datediff macro.
       Returns a numeric value representing the duration in minutes.
     arguments:
       - name: pickup_datetime
-        type: timestamp
-        description: The pickup timestamp
+        type: string
+        description: The pickup timestamp column reference, e.g. 'trips.pickup_datetime'
       - name: dropoff_datetime
-        type: timestamp
-        description: The dropoff timestamp
+        type: string
+        description: The dropoff timestamp column reference, e.g. 'trips.dropoff_datetime'
 
   - name: get_vendor_data
     description: >
-      Generates a CASE statement that maps vendor_id to vendor_name.
-      This macro is cross-database compatible and generates SQL at compile time using a Jinja dictionary.
+      Generates a CASE statement that maps vendor_id to vendor_name,
+      built at compile time from a Jinja dictionary.
       Supports vendor IDs: 1 (Creative Mobile Technologies), 2 (VeriFone Inc.), 4 (Unknown/Other).
     arguments:
       - name: vendor_id_column
-        type: integer
-        description: The column name containing the vendor ID
+        type: string
+        description: The column name containing the vendor ID, e.g. 'vendor_id'

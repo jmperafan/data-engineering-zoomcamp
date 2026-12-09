@@ -1,8 +1,8 @@
 {#
     Calculate trip duration in minutes from pickup and dropoff timestamps.
 
-    Uses dbts built-in cross-database datediff macro.
-    This works seamlessly across DuckDB, BigQuery, Snowflake, Redshift, PostgreSQL, etc.
+    Uses dbt's built-in datediff macro rather than DuckDB's date_diff(),
+    so the calculation stays correct if this project ever moves off DuckDB.
 
     Returns: Trip duration as a numeric value in minutes
 #}

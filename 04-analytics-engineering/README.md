@@ -1,19 +1,18 @@
 # Analytics Engineering
 
-Transform raw 2026 NYC Taxi data into tested, documented analytical models using dbt Core and DuckDB locally, led by Juan Manuel Perafan. No dbt Cloud or BigQuery account is required.
+Transform raw 2026 NYC Taxi data into tested, documented analytical models using dbt and DuckDB locally, led by Juan Manuel Perafan. No dbt platform account or BigQuery account is required.
 
 ## Units
 
-1. [Setting Up dbt Core and DuckDB](01-setting-up-dbt-core-and-duckdb.md) - Install `dbt-core` and `dbt-duckdb` locally, configure `profiles.yml`, and verify the project connection.
+1. [Setting Up dbt and DuckDB](01-setting-up-dbt-and-duckdb.md) - Install dbt v2 (Fusion), configure `profiles.yml`, and verify the project connection.
 2. [Facts, Dimensions, and Grain](02-facts-dimensions-and-grain.md) - Define table grain, separate fact events from dimension attributes, and avoid fan-out joins.
 3. [Sources, Staging, and Data Marts](03-sources-staging-and-data-marts.md) - Structure a dbt project with `sources.yml`, standardized staging models, intermediate transforms, and business marts.
 4. [Incremental Models and Source Freshness](04-incremental-models-and-source-freshness.md) - Build incremental models for growing taxi datasets and monitor upstream data freshness.
 5. [Data Quality and Model Contracts](05-data-quality-and-model-contracts.md) - Enforce schema tests, unit tests, and dbt model contracts to catch breaking changes early.
-6. [Guardrails for AI-Assisted dbt Changes](06-guardrails-for-ai-assisted-dbt-changes.md) - Review, test, and constrain AI-generated SQL and YAML changes before merging into production models.
 
 ## Setup guides
 
-* [Local setup (DuckDB + dbt Core)](setup/local_setup.md)
+* [Local setup (DuckDB + dbt v2)](setup/local_setup.md)
 * [DuckDB troubleshooting](setup/duckdb_troubleshooting.md)
 
 ## Companion files

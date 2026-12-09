@@ -24,6 +24,8 @@ models:
           - not_null
       - name: vendor_name
         description: Company name of the vendor
+        data_tests:
+          - not_null
 
   - name: fct_trips
     description: Fact table with all taxi trips including trip and payment details

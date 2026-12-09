@@ -1,8 +1,8 @@
 {#
     Macro to generate vendor_name column using Jinja dictionary.
 
-    This approach works seamlessly across BigQuery, DuckDB, Snowflake, etc.
-    by generating a CASE statement at compile time.
+    Generates a CASE statement at compile time from a Jinja dictionary,
+    so adding a vendor only means adding an entry below.
 
     Usage: {{ get_vendor_data('vendor_id') }}
     Returns: SQL CASE expression that maps vendor_id to vendor_name
@@ -20,6 +20,7 @@ case {{ vendor_id_column }}
     {% for vendor_id, vendor_name in vendors.items() %}
     when {{ vendor_id }} then '{{ vendor_name }}'
     {% endfor %}
+    else 'Unknown Vendor'
 end
 
 {% endmacro %}

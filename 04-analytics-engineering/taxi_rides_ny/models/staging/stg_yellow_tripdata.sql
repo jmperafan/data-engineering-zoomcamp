@@ -30,8 +30,13 @@ renamed as (
         cast(payment_type as integer) as payment_type
 
     from source
-    -- Filter out records with null vendor_id (data quality requirement)
-    where vendorid is not null
+    where
+        -- Filter out records with null vendor_id (data quality requirement)
+        vendorid is not null
+        -- Filter out negative fares: the meter can't charge less than $0 (see analyses/trips_data_quality.sql)
+        and fare_amount >= 0
+        -- Filter out trips where the meter reports dropoff before pickup (clock or meter malfunction)
+        and tpep_dropoff_datetime >= tpep_pickup_datetime
 )
 
 select * from renamed
