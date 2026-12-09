@@ -1,0 +1,33 @@
+schema_version: 2
+content_id: c59e98a5-654f-4971-93c2-b49e4d6b2b14
+identifier: "2027"
+course: de-zoomcamp
+delivery: live
+published: true
+start_date: "2027-01-18"
+end_date: "2027-04-12"
+curriculum: current
+homework:
+  - module: 01-python-sql-ingestion
+  - module: 02-workflow-orchestration
+  - module: 03-warehouses-lakehouses
+  - module: 04-analytics-engineering
+  - module: 05-ai-data-platform
+  - module: 06-shipping-operating-pipelines
+review_criteria:
+  - cohorts/2027/review_criteria/de-zoomcamp-project.yaml
+projects:
+  - slug: project-attempt-1
+    title: "Project Attempt 1"
+    description: cohorts/2027/project.md
+    submission_due: "2027-03-22T23:00:00Z"
+    review_due: "2027-03-29T23:00:00Z"
+    peers: 3
+    criteria_set: de-zoomcamp-project
+  - slug: project-attempt-2
+    title: "Project Attempt 2"
+    description: cohorts/2027/project.md
+    submission_due: "2027-04-05T23:00:00Z"
+    review_due: "2027-04-12T23:00:00Z"
+    peers: 3
+    criteria_set: de-zoomcamp-project

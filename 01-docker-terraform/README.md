@@ -1,61 +1,33 @@
-# Introduction
+# Containerization and Infrastructure as Code
 
-[![](https://markdown-videos-api.jorgenkh.no/youtube/JgspdlKXS-w)](https://www.youtube.com/watch?v=JgspdlKXS-w)
+## Units
 
+1. [Introduction to Docker](01-introduction.md) - Introduce Docker images and containers, basic Docker commands, stateless containers, and sharing host files through volumes.
+2. [Virtual Environments and Data Pipelines](02-virtual-environment.md) - Build a simple pandas pipeline and set up an isolated Python environment with uv.
+3. [Dockerizing the Pipeline](03-dockerizing-pipeline.md) - Containerize the pandas pipeline with Dockerfiles, first using pip and then using uv.
+4. [Running PostgreSQL with Docker](04-postgres-docker.md) - Run PostgreSQL in Docker with named volumes and port mapping, then connect and run basic SQL with pgcli.
+5. [NY Taxi Dataset and Data Ingestion](05-data-ingestion.md) - Load the NYC taxi CSV into PostgreSQL from a Jupyter notebook, setting dtypes and ingesting in chunks.
+6. [Creating the Data Ingestion Script](06-ingestion-script.md) - Convert the ingestion notebook into a Python script with click options for Postgres connection settings.
+7. [pgAdmin - Database Management Tool](07-pgadmin.md) - Run pgAdmin in a second container on a shared Docker network and connect it to the Postgres container.
+8. [Dockerizing the Ingestion Script](08-dockerizing-ingestion.md) - Build a Docker image for the ingestion script and run it against the Postgres container on a shared network.
+9. [Docker Compose](09-docker-compose.md) - Start Postgres and pgAdmin together with a Docker Compose file, then run the ingestion container on the compose network.
+10. [SQL Refresher](10-sql-refresher.md) - Practice SQL joins, data quality checks, grouping, and ordering on the taxi and zones tables.
+11. [Cleanup](11-cleanup.md) - Remove Docker containers, images, volumes, networks, and local files to free disk space after the workshop.
+12. [Terraform Overview](12-terraform-overview.md) - Explain Terraform concepts, files, declarations, and the init, plan, apply, and destroy workflow.
+13. [GCP Overview](13-gcp-overview.md) - Set up a Google Cloud project, service account, and credentials with the roles needed for GCS and BigQuery.
 
-We suggest watching videos in the same order as in this document.
-
-
-# Docker + Postgres
-
-## Workshop
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/lP8xXebHmuE)](https://youtu.be/lP8xXebHmuE&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=10)
-
-* Video: https://www.youtube.com/watch?v=lP8xXebHmuE
-* Follow the instructions here: [docker-sql/](docker-sql/)
-
-## :movie_camera: SQL refresher
-
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/QEcps_iskgg)](https://youtu.be/QEcps_iskgg&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=10)
-
-* Video: https://www.youtube.com/watch?v=QEcps_iskgg
-* SQL queries: [10-sql-refresher.md](docker-sql/10-sql-refresher.md)
+## Homework
 
 
-# GCP
+## Setup guides
 
-## :movie_camera: Introduction to GCP (Google Cloud Platform)
+* [Terraform and GCP setup](setup/terraform-and-gcp-setup.md)
+* [Terraform and GCP on Windows](setup/terraform-on-windows.md)
 
-[![](https://markdown-videos-api.jorgenkh.no/youtube/18jIzE41fJ4)](https://youtu.be/18jIzE41fJ4&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=3)
+## Workshop code
 
-# Terraform
-
-[Code and notes](terraform/)
-
-## :movie_camera: Introduction Terraform: Concepts and Overview, a primer
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/s2bOYDCKl_M)](https://youtu.be/s2bOYDCKl_M&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=11)
-
-## :movie_camera: Terraform Basics: Simple one file Terraform Deployment
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/Y2ux7gq3Z0o)](https://youtu.be/Y2ux7gq3Z0o&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=12)
-
-## :movie_camera: Deployment with a Variables File
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/PBi0hHjLftk)](https://youtu.be/PBi0hHjLftk&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=13)
-
-## Configuring terraform and GCP SDK on Windows
-
-* [Instructions](terraform/windows.md)
-
-
-
-# Homework
-
-* [Homework](../cohorts/2026/01-docker-terraform/homework.md)
-
+* [Data pipeline](pipeline/) — the Dockerised ingestion pipeline built in units 3-9
+* [Terraform](terraform/) — the Terraform configuration used in units 12-13
 
 # Community notes
 
@@ -96,6 +68,7 @@ We suggest watching videos in the same order as in this document.
 * [2025 SQL Refresher - Notes by Gabi Fonseca](https://github.com/fonsecagabriella/data_engineering/blob/main/01_docker_postgress/0_sql_refresh.ipynb)
 * [2025 Setting up the Environment - Notes by Gabi Fonseca](https://github.com/fonsecagabriella/data_engineering/blob/main/01_docker_postgress/_setting_up.md)
 * [Notes from Mercy Markus: Linux/Fedora Tweaks and Tips](https://mercymarkus.com/posts/2025/series/dtc-dez-jan-2025/dtc-dez-2025-module-1/)
+* [[2026 tutorial video - Khanh Nguyen] Setting up the environment for homework-w1](https://youtu.be/_iqCWi_UoOc)
 * Add your notes above this line
 
 </details>

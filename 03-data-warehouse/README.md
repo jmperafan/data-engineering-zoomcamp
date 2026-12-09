@@ -1,57 +1,21 @@
-# Data Warehouse and BigQuery
+# Data Warehousing
 
-- [Slides](https://docs.google.com/presentation/d/1a3ZoBAXFk8-EhUsd7rAZd-5p_HpltkzSeujjRGB2TAI/edit?usp=sharing)  
-- [Big Query basic SQL](big_query.sql)
+## Units
 
-# Videos
+1. [Data Warehouse and BigQuery](01-data-warehouse-and-bigquery.md) - Compare OLTP and OLAP databases, then explore BigQuery features, pricing, external tables, partitioning, and clustering.
+2. [Partitioning vs Clustering](02-partitioning-vs-clustering.md) - Compare BigQuery partitioning options and clustering, then choose between them by cost, granularity, and cardinality.
+3. [BigQuery Best Practices](03-bigquery-best-practices.md) - Apply BigQuery best practices to reduce query cost and improve performance, such as avoiding SELECT * and filtering on partitioned columns.
+4. [Internals of BigQuery](04-internals-of-bigquery.md) - Explain how BigQuery stores data in Colossus, executes queries with Dremel, and connects them through Jupiter.
+5. [Machine Learning in BigQuery](05-machine-learning-in-bigquery.md) - Train a linear regression tip model in BigQuery ML with SQL, then evaluate, explain, and tune it.
+6. [Deploying a Machine Learning Model from BigQuery](06-deploying-a-machine-learning-model.md) - Export the BigQuery tip model to Cloud Storage and serve it with TensorFlow Serving in Docker for HTTP predictions.
 
-## Data Warehouse
-
-- Data Warehouse and BigQuery
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/jrHljAoD6nM)](https://youtu.be/jrHljAoD6nM&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=34)
-
-## :movie_camera: Partitioning and clustering
-
-- Partitioning vs Clustering
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/-CqXf7vhhDs)](https://youtu.be/-CqXf7vhhDs?si=p1sYQCAs8dAa7jIm&t=193&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=35)
-
-## :movie_camera: Best practices
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/k81mLJVX08w)](https://youtu.be/k81mLJVX08w&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=36)
-
-## :movie_camera: Internals of BigQuery
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/eduHi1inM4s)](https://youtu.be/eduHi1inM4s&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=37)
-
-## Advanced topics
-
-### :movie_camera: Machine Learning in Big Query
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/B-WtpB0PuG4)](https://youtu.be/B-WtpB0PuG4&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=34)
-
-* [SQL for ML in BigQuery](big_query_ml.sql)
-
-**Important links**
-
-- [BigQuery ML Tutorials](https://cloud.google.com/bigquery-ml/docs/tutorials)
-- [BigQuery ML Reference Parameter](https://cloud.google.com/bigquery-ml/docs/analytics-reference-patterns)
-- [Hyper Parameter tuning](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-create-glm)
-- [Feature preprocessing](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-preprocess-overview)
-
-### :movie_camera: Deploying Machine Learning model from BigQuery
-
-[![](https://markdown-videos-api.jorgenkh.no/youtube/BjARzEWaznU)](https://youtu.be/BjARzEWaznU&list=PL3MmuxUbc_hJed7dXYoJw8DoCuVHhGEQb&index=39)
-
-- [Steps to extract and deploy model with docker](extract_model.md)  
+## Homework
 
 
+## Other files in this module
 
-# Homework
-
-* [2026 Homework](../cohorts/2026/03-data-warehouse/homework.md)
-
+* [`extras/`](extras/README.md) — a standalone script that downloads the taxi
+  CSVs and uploads them to Cloud Storage as parquet, without an orchestrator
 
 # Community notes
 
@@ -79,6 +43,7 @@
 * [2025 - Notes by Gabi Fonseca](https://github.com/fonsecagabriella/data_engineering/blob/main/03_data_warehouse/00_notes.md)
 * [2025 Gitbook Notes Tinker0425](https://data-engineering-zoomcamp-2025-t.gitbook.io/tinker0425/module-3/introduction-to-module-3)
 * [2025 Notes from Daniel Lachner](https://drive.google.com/file/d/105zjtLFi0sRqqFFgdMSCTzfcLPx2rfv4/view?usp=sharing)
+* [2026 Notes from Catherine Frost](https://docs.google.com/document/d/1j3jeNnBI2fw1nq7JwEauPx2G8FybDfTqmMk7eRu0vSo/edit?tab=t.0)
 * Add your notes here (above this line)
 
 </details>

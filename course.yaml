@@ -1,0 +1,57 @@
+schema_version: 2
+content_id: aeeff1c9-a209-4e0e-83bc-d9a98594aaa1
+slug: de-zoomcamp
+title: Data Engineering Zoomcamp
+current_cohort: "2027"
+cohorts:
+  - identifier: "2027"
+    content: root
+  - identifier: "2026"
+    content: cohorts/2026
+    legacy: true
+  - identifier: "2025"
+    content: cohorts/2025
+    legacy: true
+  - identifier: "2024"
+    content: cohorts/2024
+    legacy: true
+  - identifier: "2023"
+    content: cohorts/2023
+    legacy: true
+  - identifier: "2022"
+    content: cohorts/2022
+    legacy: true
+description: |
+  Data Engineering Zoomcamp is a free, intensive course that takes you from data engineering fundamentals to building production-grade data pipelines with industry-standard tools. No previous data engineering experience is required.
+
+  The course runs for twelve weeks: six core modules covering Python, SQL, and ingestion, workflow orchestration, warehouses and lakehouses, analytics engineering, AI data platforms, and shipping and operating data pipelines, followed by the final project, with two submission attempts and a week of peer review after each. Optional workshops cover Spark, streaming with Kafka and Flink, Iceberg/Polaris, and Terraform/cloud.
+outcome: Build production-grade data pipelines with industry-standard tools, starting from data engineering fundamentals.
+starting_point: You are new to data engineering and want to understand how production data pipelines fit together.
+prerequisites: You can write Python and SQL, use the command line, and have some Docker familiarity.
+progression:
+  - heading: I can write code, but the pipeline is still a black box
+    description: I want to understand how data moves from a source into a dependable analytical system.
+  - heading: I connect every stage of the data journey
+    description: I practice ingestion, orchestration, warehouses and lakehouses, analytics engineering, AI data platforms, and shipping pipelines.
+  - heading: I ship a production-grade data pipeline
+    description: I bring the tools together in a final project that takes data from ingestion to useful output.
+urls:
+  repository: https://github.com/DataTalksClub/data-engineering-zoomcamp
+  docs: https://datatalks.club/docs/courses/data-engineering-zoomcamp/
+  faq: https://datatalks.club/faq/data-engineering-zoomcamp.html
+hashtag: dezoomcamp
+published: true
+instructors:
+  - name: Alexey Grigorev
+    url: https://linkedin.com/in/agrigorev
+  - name: Michael Shoemaker
+    url: https://www.linkedin.com/in/michaelshoemaker1/
+  - name: Will Russell
+    url: https://www.linkedin.com/in/wrussell1999/
+  - name: Anna Geller
+    url: https://www.linkedin.com/in/anna-geller-12a86811a/
+  - name: Juan Manuel Perafan
+    url: https://www.linkedin.com/in/jmperafan/
+  - name: Arsalan Noorafkan
+    url: https://www.linkedin.com/in/arsalan0/
+weekly_commitment: Free. Plan for 10 to 15 hours a week during the cohort.

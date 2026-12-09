@@ -70,7 +70,7 @@ https://tutorials.risingwave.com/docs/intro
 Workshop video:
 
 <a href="https://youtube.com/live/L2BHFnZ6XjE">
-  <img src="https://markdown-videos-api.jorgenkh.no/youtube/L2BHFnZ6XjE" />
+  <img src="images/thumbnail-L2BHFnZ6XjE.jpg" />
 </a>
 
 [Project Repository](https://github.com/risingwavelabs/risingwave-data-talks-workshop-2024-03-04)
@@ -166,7 +166,7 @@ Options:
 
 ## Submitting the solutions
 
-- Form for submitting: https://courses.datatalks.club/de-zoomcamp-2024/homework/workshop2
+- Form for submitting: https://datatalks.club/courses/de-zoomcamp-2024/homework/workshop2
 - Deadline: 11 March (Monday), 23:00 CET 
 
 ## Rewards 🥳
